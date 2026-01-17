@@ -1,0 +1,17 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    #    network_mode: "host" # 添加这一行
+    environment:
+      - PUID=1000 # 当前用户的 ID，可通过输入 id 命令查看
+      - PGID=1000 # 当前用户的组 ID
+      - TZ=Asia/Shanghai
+      - WEBUI_PORT=9080 # Web 管理界面的端口
+    volumes:
+      - ./config:/config       # 配置文件夹挂载到当前目录下的 config
+      - ./downloads:/downloads # 下载文件夹挂载到当前目录下的 downloads
+    ports:
+      - 9080:9080     # Web UI 访问端口
+      - 6881:6881     # BT 下载监听端口
+    restart: unless-stopped
